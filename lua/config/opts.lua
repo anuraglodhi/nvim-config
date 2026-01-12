@@ -25,4 +25,3 @@ vim.opt.sidescrolloff = 8         -- Keep 8 columns to the left/right
 vim.opt.updatetime = 250          -- Decrease update time (for git signs/plugins)
 vim.opt.undofile = true           -- Persistent undo (keeps undo history on restart)
 vim.opt.wrap = false              -- Disable line wrapping
-
