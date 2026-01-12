@@ -5,7 +5,7 @@ return {
 		opts = {},
 		config = function()
 			require("ibl").setup()
-		end
+		end,
 	},
 	{ -- Auto close brackets
 		"windwp/nvim-autopairs",
@@ -13,12 +13,47 @@ return {
 		config = true,
 	},
 	{
-		"nvim-telescope/telescope.nvim", tag = "v0.2.1",
+		"nvim-telescope/telescope.nvim",
+		tag = "v0.2.1",
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 			-- optional but recommended
 			{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
-		}
+		},
+	},
+	{ -- Show whitespace
+		"mcauley-penney/visual-whitespace.nvim",
+		opts = {
+			enabled = true,
+		},
+	},
+	{
+		"stevearc/conform.nvim",
+		opts = {
+			format_on_save = {
+				timeout_ms = 1000,
+				lsp_format = "fallback",
+			},
+			formatters_by_ft = {
+				go = { "goimports", "gofmt" },
+				lua = { "stylua" },
+				python = { "ruff" },
+				zig = { "zigfmt" },
+
+				-- web
+				javascript = { "prettierd", "prettier" },
+				typescript = { "prettierd", "prettier" },
+				javascriptreact = { "prettierd", "prettier" },
+				typescriptreact = { "prettierd", "prettier" },
+				css = { "prettierd", "prettier" },
+				html = { "prettierd", "prettier" },
+				json = { "prettierd", "prettier" },
+				yaml = { "prettierd", "prettier" },
+				markdown = { "prettierd", "prettier" },
+
+				["_"] = { "trim-whitespace" },
+			},
+		},
 	},
 	{ -- Completions
 		"saghen/blink.cmp",
@@ -47,7 +82,7 @@ return {
 			appearance = {
 				-- "mono" (default) for "Nerd Font Mono" or "normal" for "Nerd Font"
 				-- Adjusts spacing to ensure icons are aligned
-				nerd_font_variant = "mono"
+				nerd_font_variant = "mono",
 			},
 
 			completion = { documentation = { auto_show = true } },
@@ -65,7 +100,7 @@ return {
 			-- See the fuzzy documentation for more information
 			fuzzy = { implementation = "prefer_rust_with_warning" },
 		},
-		opts_extend = { "sources.default" }
+		opts_extend = { "sources.default" },
 	},
 	{
 		"folke/which-key.nvim",
@@ -84,5 +119,5 @@ return {
 				desc = "Buffer Local Keymaps (which-key)",
 			},
 		},
-	}
+	},
 }
